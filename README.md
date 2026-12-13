@@ -124,7 +124,7 @@ More steps than the default, 12 against 24 against 48 (512, fp32 attention):
 
 ![12, 24 and 48 steps](docs/images/wagon_12_24_48_steps.png)
 
-Past 12 the shape barely changes (46.6k, 46.8k, 47.7k triangles); the texture shifts instead (the cover goes from teal to grey-blue to pale grey, the metal gets brighter) while the time grows with the steps. 12 is the sweet spot; for a sharper model, 1024_cascade does far more than extra steps.
+Past 12 the overall shape stays the same (46.6k, 46.8k, 47.7k triangles), but the extra passes refine the surface: crisper wood grain, cleaner metal bands and small trim details that 12 steps leaves out. The colours also shift a little (the cover goes from teal to grey-blue to pale grey). The time grows with the steps, so use 12 for quick props and 24 or 48 when the surface detail matters; 1024_cascade sharpens the geometry itself.
 
 ## Licences
 
