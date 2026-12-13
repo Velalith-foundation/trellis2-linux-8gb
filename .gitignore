@@ -1,0 +1,3 @@
+out/
+*.glb
+__pycache__/
