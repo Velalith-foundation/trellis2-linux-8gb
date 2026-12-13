@@ -91,6 +91,8 @@ GTX 1070 Ti 8 GB (Pascal, 2017), on a PCIe 2.0 x4 slot. Loading the models adds 
 |---|---|---|---|
 | 512, 12 steps, **fork defaults (fp16 attention)** | 30.5 min | 21 s | 2.7 GB |
 | 512, 12 steps, fp32 attention (this repo's default on Pascal) | **4.8 min** | 18 s | 2.7 GB |
+| 512, 24 steps, fp32 attention | 8.2 min | 20 s | 2.8 GB |
+| 512, 48 steps, fp32 attention | 15.2 min | 19 s | 2.8 GB |
 | 512, 8 steps, fp32 attention | 3.4 min | 19 s | 2.7 GB |
 | 512, 6 steps, fp32 attention (good for props) | 2.9 min | 19 s | 2.7 GB |
 | 512, 4 steps, fp32 attention | 1.9 min | 16 s | 2.7 GB |
@@ -117,6 +119,12 @@ cuBLAS on Pascal is slower in fp16 than fp32 only for some large matrix sizes. W
 ![512 against 1024](docs/images/wagon_512_vs_1024.png)
 
 At 4 steps the cover is half formed and the wheels break apart; from 6 steps the wagon is complete; 8 and 12 add little.
+
+More steps than the default, 12 against 24 against 48 (512, fp32 attention):
+
+![12, 24 and 48 steps](docs/images/wagon_12_24_48_steps.png)
+
+Past 12 the shape barely changes (46.6k, 46.8k, 47.7k triangles); the texture shifts instead (the cover goes from teal to grey-blue to pale grey, the metal gets brighter) while the time grows with the steps. 12 is the sweet spot; for a sharper model, 1024_cascade does far more than extra steps.
 
 ## Licences
 
